@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Wisdom Ibrahim portfolio</title>
+<meta name="claude:search" content="Portfolio site of Wisdom Ibrahim, an entry-level data analyst. Shows three projects (a Power BI bike sales dashboard, a patient satisfaction study in Python, and SQL queries on lab records) with bar charts, findings and code. White page with emerald and pink blocks.">
+<meta name="description" content="Wisdom Ibrahim, data analyst. Projects in Power BI, Python and SQL.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#eef5f1);--mut:light-dark(#55605a,#a3b3ab);--line:light-dark(#d9dfdc,#1f3a2d);--em:#00a86b;--pk:#ffd6e0;--rest:light-dark(#c3cbc7,#3c5347);--k:#08110d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure,pre{margin:0}h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:19px;line-height:1.25}
+a{color:inherit;text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+.pad{padding:clamp(26px,4.4vw,60px) max(5vw,18px)}.mut{color:var(--mut)}p{max-width:62ch}
+.bars{display:grid;gap:7px}.b{display:grid;grid-template-columns:var(--lab,138px) 1fr;gap:12px;align-items:center;font-size:14px;line-height:1.2}.b span:first-child{text-align:right}
+.t{display:flex;align-items:center;gap:8px}.t i{height:15px;background:var(--rest);border-radius:0 4px 4px 0;flex:none}.b.on i{background:var(--em)}.b.on{font-weight:700}
+figcaption{font-size:14px;color:var(--mut);margin-top:14px;max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.id{background:var(--em);color:var(--k);display:flex;flex-direction:column;justify-content:space-between;gap:34px}
+.id h1{font-size:clamp(40px,6vw,76px)}.id p{font-size:19px;font-weight:500;margin-top:18px;max-width:34ch}
+.id nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:700}.id nav a{padding:10px 0}
+.hero .pad:last-child{display:grid;align-content:center;gap:20px}.hero h2{font-size:clamp(24px,2.7vw,34px)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.strip{background:var(--pk);color:var(--k);display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px 34px;padding-block:28px}
+.strip p{font-size:16px}
+</style>
+<header class="hero">
+ <div class="id pad"><div><h1>Wisdom Ibrahim</h1><p>Entry-level data analyst in Abuja, Nigeria. I turn raw records into findings people can act on.</p></div>
+ <nav aria-label="Main"><a href="#sales">Sales dashboard</a><a href="#patients">Patient study</a><a href="#lab">Lab records</a><a href="#contact">Contact</a></nav></div>
+ <div class="pad"><h2>Five of 17 product groups earned 84% of a bike retailer’s profit</h2>
+ <figure><div class="bars" id="profit"></div><figcaption>Total profit by product group, in millions, 2011 to 2016. Values are in the dataset’s own currency units. From my Power BI project.</figcaption></figure></div>
+</header>
+<section class="strip pad" aria-label="Skills">
+ <p><b>SQL</b><br>MySQL filtering, aggregation, GROUP BY and HAVING, duplicate checks</p>
+ <p><b>Dashboards</b><br>Power BI, DAX measures, data modelling</p>
+ <p><b>Statistics</b><br>t-tests, ANOVA, correlation, regression, reliability</p>
+ <p><b>Tools</b><br>Excel, Python (pandas, SciPy, statsmodels, Matplotlib), GraphPad Prism</p>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px clamp(30px,6vw,90px);margin-top:30px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.lead{font-size:19px;margin-top:16px}.two ul{padding-left:20px;display:grid;gap:10px;margin-top:10px;max-width:60ch}
+.n{display:flex;flex-wrap:wrap;gap:18px 40px;margin-top:28px}.n div{font-size:15px;color:var(--mut)}.n b{display:block;font-size:clamp(30px,4vw,44px);line-height:1.1;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+details{border-top:1px solid var(--line);margin-top:30px}summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
+pre{overflow-x:auto;background:light-dark(#f2f5f3,#0a2217);padding:18px;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:6px}
+.code{font-weight:700;margin-top:18px}section+section.pad{border-top:1px solid var(--line)}
+.shot{width:100%;margin-top:30px;border:1px solid var(--line)}
+</style>
+<section class="pad" id="sales">
+ <h2>Bike sales dashboard</h2>
+ <p class="lead">An interactive Power BI dashboard showing which products, countries and customers drive a bike retailer’s revenue and profit.</p>
+ <div class="n"><div><b>113,036</b>order records</div><div><b>95.2M</b>total revenue</div><div><b>42.1M</b>total profit</div><div><b>44.3%</b>profit margin</div></div>
+ <img class="shot" hidden onload="this.hidden=false" src="projects/bike-sales-dashboard/dashboard.png" alt="Screenshot of the Power BI bike sales dashboard">
+ <div class="two">
+  <div><h3>What I did</h3><ul><li>Linked the sales table to product, location and date tables.</li><li>Wrote DAX measures for revenue, cost, profit, margin and month-on-month change.</li><li>Added filters for year, product group and country.</li></ul></div>
+  <div><h3>What I found</h3><ul><li>Road bikes alone made 33.6% of profit. The top five groups made 84%, so I recommended putting them first.</li><li>Customers aged 25 to 64 brought in 86% of revenue. Those aged 17 to 24 brought in 14%.</li><li>The United States and Australia together made 59% of revenue.</li></ul></div>
+ </div>
+ <figure style="margin-top:34px"><h3 style="margin-bottom:14px">Share of revenue by country</h3><div class="bars" id="country"></div></figure>
+ <details><summary>See the DAX measures</summary><pre>Total Revenue  = SUM('Sales Table'[Revenue])
+Total Profit   = SUM('Sales Table'[Total Profit])
+Total Cost     = [Total Revenue] - [Total Profit]
+Profit Margin  = [Total Profit] / [Total Revenue]
+
+Previous Month Revenue =
+CALCULATE([Total Revenue], PREVIOUSMONTH('Date Table'[Date]))
+
+Monthly Revenue Difference =
+[Total Revenue] - [Previous Month Revenue]
+
+% contribution to total profit =
+DIVIDE([Total Profit], CALCULATE([Total Profit], ALL('Sales Table')))</pre></details>
+ <p class="code" hidden><a data-p="bike-sales-dashboard">Open this project on GitHub</a></p>
+</section>
+
+<section class="pad" id="patients">
+ <h2>Patient satisfaction study</h2>
+ <p class="lead">A hospital survey on nursing care, analysed in Python. Patients who felt healthier rated their care higher. Age, gender, education and length of stay made no significant difference.</p>
+ <div class="n"><div><b>268</b>patients surveyed</div><div><b>4.07</b>average score out of 5</div><div><b>72.8%</b>highly satisfied</div><div><b>0.975</b>reliability (Cronbach’s alpha)</div></div>
+ <div class="two">
+  <figure><h3 style="margin-bottom:14px">Average satisfaction by self-rated health</h3><div class="bars" id="health" style="--lab:84px"></div><figcaption>Score from 1 to 5 across 17 nursing care questions. ANOVA: F = 32.99, p &lt; 0.001. Only 9 patients rated their health poor.</figcaption></figure>
+  <div><h3>What I did</h3><ul><li>Cleaned the responses and turned 17 answers per patient into one score.</li><li>Tested seven patient factors with t-tests and ANOVA, then checked them together in a regression (R² = 0.365).</li><li>Described 283 nurse responses separately. The two surveys shared no ID, so linking nurses to patient scores would not have been valid.</li></ul>
+  <p class="mut" style="margin-top:16px;font-size:15px">The survey shows a link, not a cause. Only summary results appear here, with no patient data.</p></div>
+ </div>
+ <details><summary>See a sample of the Python code</summary><pre>def cronbach_alpha(df):
+    """Reliability of a set of questionnaire items."""
+    df = df.dropna()
+    k = df.shape[1]
+    item_variances = df.var(axis=0, ddof=1)
+    total_variance = df.sum(axis=1).var(ddof=1)
+    return (k / (k - 1)) * (1 - item_variances.sum() / total_variance)
+
+model = smf.ols(
+    "psncqq_mean ~ C(age_group) + C(gender) + C(marital_status) + "
+    "C(education) + C(previous_admission) + C(length_of_stay) + "
+    "C(overall_health)", data=patient).fit()</pre></details>
+ <p class="code" hidden><a data-p="patient-satisfaction-study">Open this project on GitHub</a></p>
+</section>
+
+<section class="pad" id="lab">
+ <h2>Hospital lab records</h2>
+ <p class="lead">MySQL queries that pull one test out of a lab orders table and find results entered more than once.</p>
+ <div class="two">
+  <div><h3>What I did</h3><ul><li>Filtered orders by test name to isolate B-HCG results.</li><li>Grouped records on 13 fields, so only exact repeats count as duplicates.</li><li>Kept all patient data out of this portfolio. Only the queries are shown.</li></ul></div>
+  <pre>SELECT patient_id, gender, date_of_birth,
+       INVESTIGATION, Parameter_name,
+       Result_value, normality, Normal_range,
+       Order_Date, Order_Time,
+       Complete_Date, Complete_Time, Order_Doctor,
+       COUNT(*) AS duplicate_count
+FROM final_dataset
+GROUP BY patient_id, gender, date_of_birth,
+         INVESTIGATION, Parameter_name,
+         Result_value, normality, Normal_range,
+         Order_Date, Order_Time,
+         Complete_Date, Complete_Time, Order_Doctor
+HAVING COUNT(*) > 1;</pre>
+ </div>
+ <p class="code" hidden><a data-p="hospital-lab-records">Open this project on GitHub</a></p>
+</section>
+
+<style>
+.end{display:grid;grid-template-columns:1fr 1fr}.end>div:first-child{background:var(--pk);color:var(--k)}.end>div:last-child{background:var(--em);color:var(--k)}
+.end ul{padding:0;list-style:none;display:grid;gap:12px;margin-top:18px}.end h2{font-size:clamp(26px,3vw,36px)}.end p{margin-top:16px;font-size:19px;font-weight:500;overflow-wrap:anywhere}
+@media(max-width:860px){.end{grid-template-columns:1fr}}
+</style>
+<footer class="end">
+ <div class="pad"><h2>Background</h2><ul><li>Co-author, <a href="https://www.frontiersin.org/journals/bioinformatics/articles/10.3389/fbinf.2026.1791576">Frontiers in Bioinformatics, 2026</a>. Project administration, review and editing.</li><li>B.Sc. Anatomy, University of Ilorin, 2025.</li><li>Certificates in SQL for Data Analysis and Power BI for Data Visualization, Startechone Nigeria Ltd.</li></ul></div>
+ <div class="pad" id="contact"><h2>Contact</h2><p>I am looking for a remote data analyst role.</p><p><a href="mailto:wisdomonuh120@gmail.com">wisdomonuh120@gmail.com</a></p></div>
+</footer>
+<script>{
+const draw=(id,rows,max,fmt,top)=>{document.getElementById(id).innerHTML=rows.map(([l,v],i)=>`<div class="b${i<top?' on':''}"><span>${l}</span><span class="t"><i style="width:${Math.max(v/max*72,.4)}%"></i>${fmt(v)}</span></div>`).join('')};
+draw('profit',[['Road bikes',14.173],['Mountain bikes',10.719],['Helmets',3.997],['Tires and tubes',3.224],['Touring bikes',3.104],['Shorts',1.197],['Jerseys',1.058],['Bottles and cages',.958],['Fenders',.870],['Hydration packs',.675],['Gloves',.599],['Vests',.579],['Bike racks',.356],['Bike stands',.240],['Cleaners',.138],['Caps',.135],['Socks',.106]],14.173,v=>v.toFixed(1)+'M',5);
+draw('country',[['United States',32.4],['Australia',26.7],['United Kingdom',11.7],['Germany',10.5],['France',10.3],['Canada',8.4]],32.4,v=>v.toFixed(1)+'%',2);
+draw('health',[['Excellent',4.73],['Very good',4.08],['Good',3.54],['Acceptable',3.40],['Poor',2.65]],5,v=>v.toFixed(2),5);
+// On GitHub Pages, build each project's repository link from the site address.
+const h=location.hostname;if(h.endsWith('.github.io')){const u=h.split('.')[0],r=location.pathname.split('/')[1],repo=r&&!r.includes('.')?r:h;
+document.querySelectorAll('[data-p]').forEach(a=>{a.href=`https://github.com/${u}/${repo}/tree/main/projects/${a.dataset.p}`;a.closest('.code').hidden=false})}
+}</script></body></html>
