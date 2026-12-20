@@ -8,6 +8,10 @@
 
 **Data:** 113,036 order records from January 2011 to July 2016, from a practice dataset. The data has no records for August to December 2014.
 
+![Dashboard page 1](Dashboard_page_1.png)
+
+![Dashboard page 2](Dashboard_page_2.png)
+
 ## What I did
 - Linked the sales table to product, location and date tables.
 - Wrote DAX measures for revenue, cost, profit, margin and month-on-month change.
